@@ -105,3 +105,34 @@ https://youtu.be/z0abDE6noXU
 3. 키 흐름이 자연스럽게 4곡을 배치하고 결단곡을 정한다. 최근 2~3주 안에 부른 곡은 피한다.
 4. 위의 공지 형식대로 링크를 붙여 만든다.
 5. 곡마다 최근에 부른 날짜를 알려준다. 그 날짜의 HWP 파일에 악보가 있다.
+
+## 8. 매주 할 일: 콘티 악보 PDF 만들기
+
+사용자가 날짜, 설교 본문, 곡 목록(곡명 / 키 / 유튜브)을 주면 악보 PDF를 만든다. 처음 만든 것은 2026.12.06 콘티다(`20261206_콘티_악보.pdf`, `20261206_콘티_악보_출처.md`).
+
+**결과물**
+- `jteen-conti/YYYYMMDD_콘티_악보.pdf`
+  - 표지: "날짜 절기 / 본문", 팀 이름, `번호. 곡명  키`만 넣는다. 링크, 가수, 출처는 표지에 넣지 않는다.
+  - 곡별 페이지: 악보 한 쪽이 한 페이지다. 공식 악보가 2쪽이면 2쪽 다 넣는다.
+  - 구간 표시는 약자로 한다: I, V, PC, C, B. 악보에 표시가 없으면 가사를 기준으로 덧붙인다.
+- `jteen-conti/YYYYMMDD_콘티_악보_출처.md`: 곡별 출처 URL, 같은 곡인지 확인한 근거, 구간 표시 기준
+- 커밋해서 `claude/new-session-rt2djm`에 푸시한다. 사용자에게 PDF를 보내고, 다운로드 링크를 준다:
+  `https://github.com/lys418/gittest/raw/claude/new-session-rt2djm/jteen-conti/<URL 인코딩한 파일명>`
+
+**악보 찾는 순서**
+1. 유튜브 oEmbed(`https://www.youtube.com/oembed?url=<URL>&format=json`)로 제목과 채널을 보고 원곡 팀을 정한다. 제목이 같은 다른 곡과 헷갈리지 않게 한다.
+2. score.hwang-ee.com: WordPress API `wp-json/wp/v2/search?search=곡명`으로 찾는다. 이미지 주소는 `<img data-src>`에 있다. `-724x1024`를 빼면 원본 크기다. 페이지에 실린 유튜브 영상으로 같은 곡인지 확인한다.
+3. 네이버 블로그: `search.naver.com/search.naver?where=blog&query=곡명 악보 G코드`로 찾는다. 글은 `m.blog.naver.com/<id>/<글번호>`로 연다(제목은 `og:title`). 이미지는 `mblogthumb-phinf.pstatic.net/<경로>` 대신 `postfiles.pstatic.net/<경로>?type=w966`으로 받는다(Referer `https://m.blog.naver.com/`). **팀이나 가수의 공식 블로그를 먼저 고른다** (예: 아이자야씩스티원 `i6tyoneblog`).
+4. 티스토리 블로그(예: ccm-insight.com): 이미지가 `blog.kakaocdn.net/dna/...?credential=...` 주소에 있다. HTML 엔티티(`&amp;`)를 풀어서 받는다.
+5. ezrabible.net은 악보가 적다. chordu.com에는 악보 이미지가 없고 자동 분석한 코드만 있다.
+- **유료 악보 사이트는 쓰지 않는다.** 악보통, 악보바다, 마피아니스트, mymusicsheet가 그렇다. 사람들이 무료로 올린 악보를 쓴다.
+- 키가 정확히 맞는 악보가 없으면 가장 가까운 키를 넣고 "원본 키: X"라고 표시한다. 영상과 다른 곡으로 보이는 악보는 넣지 않는다.
+
+**PDF 만들기**: `jteen-conti/tools/build_conti_pdf.py`
+- 곡 정보, 이미지 경로, 구간 표시 좌표를 JSON으로 적고 `python3 -I build_conti_pdf.py conti.json 출력.pdf`로 실행한다. 예시는 `tools/20261206_conti.json`이다.
+- 구간 표시 좌표는 원본 이미지 픽셀 기준이다. 이미지에 50px 간격 눈금을 그려서 보고 정한다. 마디 중간에서 시작하는 구간은 시작 음표 위에 둔다. 여백이 없는 악보는 `pad_left`로 왼쪽 여백을 붙이고 거기에 쓴다.
+- 한글 글꼴은 `/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc`를 쓴다. reportlab과 Pillow가 필요하다.
+
+**환경**: 클라우드 환경 "gittest (찬양 악보)"에서 열려 있는 호스트는 다음과 같다. www.youtube.com, score.hwang-ee.com, ezrabible.net, chordu.com, t1.daumcdn.net, blog.kakaocdn.net, ccm-insight.com, www.keyzard.cc, search.naver.com, blog.naver.com, m.blog.naver.com, postfiles.pstatic.net, blogfiles.pstatic.net. www.keyzard.cc는 403이 났다. 다른 블로그가 필요하면 사용자에게 환경 설정에서 호스트를 추가해 달라고 한다.
+
+**주의**: 이 저장소는 공개 저장소다. 올린 PDF는 누구나 볼 수 있다.

@@ -1,0 +1,21 @@
+{
+  "heading": "2026.12.06 대림절 2주 / 이사야 42:1-9",
+  "team": "예능 J-Teen 고등부 찬양팀 HisTime",
+  "songs": [
+    {"title": "빛으로 비추시네", "key": "G", "yt": "https://youtu.be/4KDP6E2Kezo",
+     "src": "아이자야씩스티원 공식 블로그 (blog.naver.com/i6tyoneblog) G키",
+     "pages": [{"img": "img/s1p1.jpg"}, {"img": "img/s1p2.jpg"}]},
+    {"title": "예수 열방의 소망", "key": "A", "yt": "https://youtu.be/8-wGHserX1s",
+     "src": "score.hwang-ee.com A코드",
+     "pages": [{"img": "img/예수-열방의-소망A코드.png",
+                "labels": [["V", 95, 215, 22], ["PC", 300, 612, 22], ["C", 585, 800, 22]]}]},
+    {"title": "시간을 뚫고", "key": "G", "yt": "https://youtu.be/A0FUMbDKmLA",
+     "src": "ccm-insight.com (love-ccm 티스토리) G코드",
+     "pages": [{"img": "img/song3.jpg", "pad_left": 62,
+                "labels": [["V", 2, 92, 13], ["C", 2, 258, 13], ["B", 2, 440, 13]]}]},
+    {"title": "그 사랑", "key": "G", "yt": "https://youtu.be/_NAzXDrSJGI",
+     "src": "score.hwang-ee.com G코드",
+     "pages": [{"img": "img/그-사랑G코드.png",
+                "labels": [["V", 110, 165, 18], ["C", 425, 532, 18]]}]}
+  ]
+}
